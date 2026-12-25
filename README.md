@@ -23,7 +23,7 @@ Re-runs only make clips that are new (a new word in vocab.json, a new player on 
 
 **One block to paste (PowerShell, after `fillin-vocab-2` is merged).** It pulls, makes only the new vocab clips (about 176, a few minutes), pushes them, and copies everything it printed to your clipboard. Before v10.2, `push.ps1` left the `vocab/` folder out, so this push also sends the 142 vocab clips already on your PC (the app could not load them until now).
 ```powershell
-cd A:\Citadel\citadel-sports-voice; & { git pull; powershell -ExecutionPolicy Bypass -File .\tools\run.ps1 -Only vocab; powershell -ExecutionPolicy Bypass -File .\tools\push.ps1 } *>&1 | Tee-Object -Variable out; $out | Set-Clipboard
+cd 'A:\Projects\Citadel\Citadel Sports\Voice'; & { git switch main; git pull; powershell -ExecutionPolicy Bypass -File .\tools\run.ps1 -Only vocab; powershell -ExecutionPolicy Bypass -File .\tools\push.ps1 } *>&1 | Tee-Object -Variable out; $out | Set-Clipboard
 ```
 Player names (`-Sleeper`) are a separate run: `powershell -ExecutionPolicy Bypass -File .\tools\run.ps1 -Sleeper`, then `push.ps1`.
 

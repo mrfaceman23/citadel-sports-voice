@@ -4,7 +4,7 @@ Makes every Corvus and Bastion clip once, on Jordan's PC, and writes the manifes
 
 ## The one line Jordan runs (PowerShell)
 ```powershell
-cd A:\Citadel; if (!(Test-Path citadel-sports-voice)) { git clone https://github.com/mrfaceman23/citadel-sports-voice }; cd citadel-sports-voice; git pull; powershell -ExecutionPolicy Bypass -File .\tools\run.ps1
+cd 'A:\Projects\Citadel\Citadel Sports'; if (!(Test-Path Voice)) { git clone https://github.com/mrfaceman23/citadel-sports-voice Voice }; cd Voice; git switch main; git pull; powershell -ExecutionPolicy Bypass -File .\tools\run.ps1
 ```
 Then, when it says OK: `powershell -ExecutionPolicy Bypass -File .\tools\push.ps1`. Both copy their summary to the clipboard.
 
